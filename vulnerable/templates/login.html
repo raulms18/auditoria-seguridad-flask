@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Login</h2>
+  <form method="post" class="card">
+    <label>Usuario</label>
+    <input name="username" required>
+    <label>Contraseña</label>
+    <input name="password" type="password" required>
+    <button type="submit">Entrar</button>
+  </form>
+  <p class="hint">⚠️ Esta versión tiene fallos intencionales.</p>
+{% endblock %}

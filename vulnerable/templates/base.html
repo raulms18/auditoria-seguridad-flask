@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ title or "Peluquería" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="bar">
+    <div class="container">
+      <div class="brand">💈 Peluquería Aurora</div>
+      <nav class="nav">
+        <a href="{{ url_for('index') }}">Inicio</a>
+        {% if session.get("user_id") %}
+          <a href="{{ url_for('dashboard') }}">Panel</a>
+          <a href="{{ url_for('logout') }}">Salir ({{ session.get("username") }})</a>
+        {% else %}
+          <a href="{{ url_for('login_form') }}">Login</a>
+          <a href="{{ url_for('register_form') }}">Registro</a>
+        {% endif %}
+        <a href="{{ url_for('admin_panel') }}">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% if error %}
+      <div class="alert">{{ error }}</div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer container">
+    <small>Versión vulnerable (uso educativo)</small>
+  </footer>
+</body>
+</html>

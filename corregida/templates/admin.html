@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Panel de Administración</h2>
+
+  <h3>Usuarios</h3>
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Usuario</th>
+          <th>Nombre</th>
+          <th>Rol</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+          <tr>
+            <td>{{ u['id'] }}</td>
+            <td>{{ u['username'] }}</td>
+            <td>{{ u['full_name'] }}</td>
+            <td>{{ u['role'] }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Citas</h3>
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Fecha</th>
+          <th>Hora</th>
+          <th>Servicio</th>
+          <th>Usuario</th>
+          <th>Comentario</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in citas %}
+          <tr>
+            <td>{{ c['id'] }}</td>
+            <td>{{ c['fecha'] }}</td>
+            <td>{{ c['hora'] }}</td>
+            <td>{{ c['servicio'] }}</td>
+            <td>{{ c['username'] }}</td>
+            <td>{{ c['comentario'] }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

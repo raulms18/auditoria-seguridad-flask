@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Panel de citas</h2>
+
+  <form method="post" action="{{ url_for('crear_cita') }}" class="card">
+    <h3>Nueva cita</h3>
+    <div class="grid">
+      <div>
+        <label>Fecha</label>
+        <input type="date" name="fecha" required>
+      </div>
+      <div>
+        <label>Hora</label>
+        <input type="time" name="hora" required>
+      </div>
+      <div>
+        <label>Servicio</label>
+        <select name="servicio" required>
+          <option>Corte</option>
+          <option>Color</option>
+          <option>Barba</option>
+          <option>Peinado</option>
+        </select>
+      </div>
+    </div>
+    <label>Comentario</label>
+    <input name="comentario" placeholder="Notas para el profesional (⚠️ vulnerable XSS)">
+    <button type="submit">Solicitar</button>
+  </form>
+
+  <h3>Últimas citas</h3>
+  <div class="list">
+    {% for c in citas %}
+      <div class="item">
+        <div><strong>{{ c['fecha'] }}</strong> {{ c['hora'] }} — {{ c['servicio'] }}</div>
+        <div class="muted">por {{ c['username'] }}</div>
+        <!-- ⚠️ XSS almacenado: se renderiza como seguro -->
+        <div class="comment">{{ c['comentario']|safe }}</div>
+      </div>
+    {% else %}
+      <p>No hay citas todavía.</p>
+    {% endfor %}
+  </div>
+{% endblock %}
